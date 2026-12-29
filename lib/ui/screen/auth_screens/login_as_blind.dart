@@ -27,7 +27,6 @@ class LoginBlindScreen extends StatelessWidget {
         ],),
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
-          // mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SizedBox(width: double.infinity,height: 100.h,),
             Text(

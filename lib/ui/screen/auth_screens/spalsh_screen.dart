@@ -10,15 +10,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
   @override
   Widget build(BuildContext context) {
 
-
     Future.delayed(const Duration(seconds: 3)).then((v) async {
-      // User? user =FirebaseAuth.instance.currentUser;
-      //
-      // if (user == null) {
         RouterClass.routerClass.pushWidgetRemovePrev(const LoginBlindScreen());
-      // } else {
-      //   RouterClass.routerClass.pushWidget(const CameraOrInquiry());
-      // }
     });
     return Scaffold(
       backgroundColor: ColorManager.white,

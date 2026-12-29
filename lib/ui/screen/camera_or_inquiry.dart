@@ -4,7 +4,6 @@ import 'package:eye_light/resources/color_manager.dart';
 import 'package:eye_light/resources/font_manager.dart';
 import 'package:eye_light/resources/styles_manager.dart';
 import 'package:eye_light/ui/screen/label_detector_view.dart';
-import 'package:eye_light/ui/screen/record_query_by_voice.dart';
 import 'package:eye_light/ui/screen/record_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -33,7 +32,7 @@ class CameraOrInquiry extends StatelessWidget {
          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
          children: [
            GestureDetector(
-             onTap: ()=>RouterClass.routerClass.pushWidget(  ImageLabelView()),
+             onTap: ()=>RouterClass.routerClass.pushWidget(  const ImageLabelView()),
              child: Container(
                width: 145.w,
                height: 145.h,
@@ -42,7 +41,7 @@ class CameraOrInquiry extends StatelessWidget {
                    shape: BoxShape.circle,
                  boxShadow: [
                    BoxShadow(
-                     color: Colors.black.withOpacity(.4),
+                     color: Colors.black.withValues(alpha: .4),
                      spreadRadius:1,
                      blurRadius: 4,
                      offset:const Offset(0, 2,),
@@ -53,7 +52,7 @@ class CameraOrInquiry extends StatelessWidget {
              ),
            ),
            GestureDetector(
-             onTap: ()=>RouterClass.routerClass.pushWidget( RecordSecreen()),
+             onTap: ()=>RouterClass.routerClass.pushWidget( const RecordSecreen()),
              child: Container(
                width: 145.w,
                height: 145.h,
@@ -62,7 +61,7 @@ class CameraOrInquiry extends StatelessWidget {
                    shape: BoxShape.circle,
                  boxShadow: [
                    BoxShadow(
-                       color: Colors.black.withOpacity(.4),
+                       color: Colors.black.withValues(alpha: .4),
                        spreadRadius:1,
                        blurRadius: 4,
                        offset:const Offset(0, 2,),

@@ -43,7 +43,6 @@ class WaveBubble extends StatelessWidget {
             AudioFileWaveforms(
               size: Size(MediaQuery.of(context).size.width / 2, 70),
               playerController: playerController,
-              density: 1.5,
               playerWaveStyle: const PlayerWaveStyle(
                 scaleFactor: 0.8,
                 fixedWaveColor: Colors.white30,

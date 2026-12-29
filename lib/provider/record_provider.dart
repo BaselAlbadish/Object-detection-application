@@ -10,12 +10,7 @@ class RecordProvider extends ChangeNotifier{
   }
 
   void initialiseControllers() {
-    recorderController = RecorderController()
-      ..androidEncoder = AndroidEncoder.aac
-      ..androidOutputFormat = AndroidOutputFormat.mpeg4
-      ..iosEncoder = IosEncoder.kAudioFormatMPEG4AAC
-      ..sampleRate = 16000
-      ..bitRate = 64000;
+    recorderController = RecorderController();
 
     playerController5 = PlayerController();
   }
@@ -27,7 +22,7 @@ class RecordProvider extends ChangeNotifier{
   void playOrPausePlayer(PlayerController controller) async {
     controller.playerState == PlayerState.playing
         ? await controller.pausePlayer()
-        : await controller.startPlayer(finishMode: FinishMode.loop);
+        : await controller.startPlayer();
   }
 
   void startOrStopRecording() async {
@@ -36,17 +31,17 @@ class RecordProvider extends ChangeNotifier{
       final path = await recorderController.stop(false);
       if (path != null) {
         debugPrint("Recorded file size: ${File(path).lengthSync()}");
-        await playerController5.preparePlayer(path);
-        debugPrint('end');
+        await playerController5.preparePlayer(path: path);
+        await playerController5.setFinishMode(finishMode: FinishMode.loop);
       }
     } else {
-      await recorderController.record();
+      await recorderController.record(
+          recorderSettings: const RecorderSettings(sampleRate: 16000, bitRate: 64000));
     }
     refreshWave();
       isRecording = !isRecording;
     notifyListeners();
   }
-
 
   void refreshWave() {
     if (isRecording) {

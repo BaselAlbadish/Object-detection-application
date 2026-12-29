@@ -31,7 +31,6 @@ TextStyle getLightStyle(
   return _getTextStyle(fontSize, FontWeightManager.light, color);
 }
 
-
 // bold style
 TextStyle getBoldStyle(
     {double fontSize = FontSize.s12, required Color color}) {

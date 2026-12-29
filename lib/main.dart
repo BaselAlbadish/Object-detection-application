@@ -11,7 +11,7 @@ import 'package:get_it/get_it.dart';
 import 'package:provider/provider.dart';
 List<CameraDescription> cameras = [];
 GetIt getIt = GetIt.instance;
-initSp() async {
+void initSp() {
   getIt.registerLazySingleton<AuthProvider>(() => AuthProvider());
 }
 void main()async {
@@ -21,7 +21,7 @@ void main()async {
   initSp();
   runApp(MultiProvider(
       providers: [
-        ChangeNotifierProvider<AuthProvider>(create: (_) => AuthProvider()),
+        ChangeNotifierProvider<AuthProvider>.value(value: getIt<AuthProvider>()),
         ChangeNotifierProvider<RecordProvider>(create: (_) => RecordProvider()),
       ],
       child:const MyApp(),

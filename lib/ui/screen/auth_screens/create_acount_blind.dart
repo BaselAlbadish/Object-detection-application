@@ -10,7 +10,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
-// ignore: must_be_immutable
 class CreateAccountBlindScreen extends StatelessWidget {
     CreateAccountBlindScreen({Key? key}) : super(key: key);
     GlobalKey<FormState> regFormkey = GlobalKey<FormState>();
@@ -178,7 +177,6 @@ class CreateAccountBlindScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                // TextFieldCustom(controller: firstNameController, textInputAction: TextInputAction.next, hint: 'Last name',),
                 SizedBox(height: 18.h,),
                 Container(
                   height: 60.h,
@@ -206,7 +204,7 @@ class CreateAccountBlindScreen extends StatelessWidget {
                         child: Row(
                           children: [
                             IconButton(onPressed:(){
-                              provider1.passwordController.text.isNotEmpty?provider1.speak(provider1.passwordController.text):provider1.speak('Password أحمد');
+                              provider1.passwordController.text.isNotEmpty?provider1.speak(provider1.passwordController.text):provider1.speak('Password');
                             },icon: Icon(
                               Icons.volume_up,color: ColorManager.black,size: 24.w,),
                             ),
@@ -240,7 +238,6 @@ class CreateAccountBlindScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                // TextFieldCustom(controller: firstNameController, textInputAction: TextInputAction.next, hint: 'The Language',),
                 SizedBox(height: 18.h,),
                 Container(
                   height: 200.h,
@@ -374,7 +371,6 @@ class CreateAccountBlindScreen extends StatelessWidget {
     );
   }
 }
-// ignore: must_be_immutable
 class TextFieldCustom extends StatelessWidget {
   TextFieldCustom(
       {Key? key, required this.controller, required this.textInputAction,required this.hint }) : super(key: key);

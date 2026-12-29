@@ -9,16 +9,17 @@ import 'package:flutter/services.dart';
 import 'package:google_mlkit_image_labeling/google_mlkit_image_labeling.dart';
 import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:provider/provider.dart';
 import 'camera_view.dart';
 
 class ImageLabelView extends StatefulWidget {
+  const ImageLabelView({super.key});
+
   @override
   _ImageLabelViewState createState() => _ImageLabelViewState();
 }
 
 class _ImageLabelViewState extends State<ImageLabelView> {
-  late ImageLabeler _imageLabeler;
+  ImageLabeler? _imageLabeler;
   bool _canProcess = false;
   bool _isBusy = false;
   CustomPaint? _customPaint;
@@ -34,7 +35,7 @@ class _ImageLabelViewState extends State<ImageLabelView> {
   @override
   void dispose() {
     _canProcess = false;
-    _imageLabeler.close();
+    _imageLabeler?.close();
     super.dispose();
   }
 
@@ -49,27 +50,8 @@ class _ImageLabelViewState extends State<ImageLabelView> {
   }
 
   void _initializeLabeler() async {
-    // uncomment next line if you want to use the default model
-    // _imageLabeler = ImageLabeler(options: ImageLabelerOptions());
-
-    // uncomment next lines if you want to use a local model
-    // make sure to add tflite model to assets/ml
-    // final path = 'assets/ml/lite-model_aiy_vision_classifier_birds_V1_3.tflite';
-    final path = 'assets/ml/object_labeler.tflite';
-    final modelPath = await _getModel(path);
-    final options = LocalLabelerOptions(modelPath: modelPath);
-    _imageLabeler = ImageLabeler(options: options);
-
-    // uncomment next lines if you want to use a remote model
-    // make sure to add model to firebase
-    // final modelName = 'bird-classifier';
-    // final response =
-    //     await FirebaseImageLabelerModelManager().downloadModel(modelName);
-    // print('Downloaded: $response');
-    // final options =
-    //     FirebaseLabelerOption(confidenceThreshold: 0.5, modelName: modelName);
-    // _imageLabeler = ImageLabeler(options: options);
-
+    final modelPath = await _getModel('assets/ml/object_labeler.tflite');
+    _imageLabeler = ImageLabeler(options: LocalLabelerOptions(modelPath: modelPath));
     _canProcess = true;
   }
 
@@ -80,22 +62,20 @@ class _ImageLabelViewState extends State<ImageLabelView> {
     setState(() {
       _text = '';
     });
-    String speak='';
-    final labels = await _imageLabeler.processImage(inputImage);
-    if (inputImage.inputImageData?.size != null &&
-        inputImage.inputImageData?.imageRotation != null) {
+    final labels = await _imageLabeler!.processImage(inputImage);
+    if (inputImage.metadata != null) {
       final painter = LabelDetectorPainter(labels);
       _customPaint = CustomPaint(painter: painter);
     } else {
-      speak='';
       String text = 'Labels found: ${labels.length}\n\n';
       for (final label in labels) {
         text += 'Label: ${label.label}, '
             'Confidence: ${label.confidence.toStringAsFixed(2)}\n\n';
-        speak+='${label.label} and ';
       }
 
-      getIt<AuthProvider>().speak(speak.substring(0,speak.length-4));
+      getIt<AuthProvider>().speak(labels.isEmpty
+          ? 'Nothing recognized'
+          : labels.map((label) => label.label).join(' and '));
       _text = text;
       _customPaint = null;
     }
